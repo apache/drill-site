@@ -63,6 +63,15 @@ Add the following workspace entry to the `dfs` storage plugin configuration to o
       "defaultInputFormat": null
     }
 
+Overriding `dfs.default` is also how you keep queries from reaching paths you did
+not intend to expose. Because the hidden workspace points at the root of the file
+system, an absolute path such as ``dfs.`/etc/hosts` `` resolves through it, and
+removing the `root` workspace does not change that: Drill adds the hidden
+workspace back whenever the configuration does not define one named `default`.
+Point `default` at a directory that holds only data you intend to expose, and set
+`"writable": false` unless queries need to create tables there. See
+[Restricting Filesystem Access]({{site.baseurl}}/docs/restricting-filesystem-access/).
+
 
 ## No Workspaces for Hive and HBase
 
