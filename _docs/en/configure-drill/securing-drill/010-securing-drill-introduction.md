@@ -26,3 +26,4 @@ Before connecting to a data source, you can configure Drill security features an
 
 
 
+- **Filesystem access** - A file storage plugin reads any path the Drillbit process can read unless you confine it. See [Restricting Filesystem Access]({{site.baseurl}}/docs/restricting-filesystem-access/).

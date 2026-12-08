@@ -8,6 +8,10 @@ or HDFS. By
 default, Apache Drill includes a storage plugin configuration named `dfs` that points to the local file
 system on your machine by default.
 
+The default `dfs` configuration exposes the whole file system, so queries can read
+any path the Drillbit process can read. Before you use it with untrusted query
+users, see [Restricting Filesystem Access]({{site.baseurl}}/docs/restricting-filesystem-access/).
+
 ## Connecting Drill to a File System
 
 In a Drill cluster, you typically do not query the local file system, but instead place files on the distributed file system. Currently, you need to use a distributed file system when connecting multiple Drillbits to get complete, consistent query results, simulate a distributed file system by copying files to each node, or use an NFS volume, such as Amazon Elastic File System.
