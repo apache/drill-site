@@ -392,6 +392,8 @@
               
                 <li class="toctree-l3"><a class="reference internal" href="/docs/roles-and-privileges/">Roles and Privileges</a></li>
               
+                <li class="toctree-l3"><a class="reference internal" href="/docs/restricting-filesystem-access/">Restricting Filesystem Access</a></li>
+              
                 <li class="toctree-l3"><a class="reference internal" href="/docs/configuring-user-impersonation/">Configuring User Impersonation</a></li>
               
                 <li class="toctree-l3"><a class="reference internal" href="/docs/configuring-inbound-impersonation/">Configuring Inbound Impersonation</a></li>
@@ -1568,6 +1570,15 @@ Add the following workspace entry to the <code class="language-plaintext highlig
   "defaultInputFormat": null
 }
 </code></pre></div></div>
+
+<p>Overriding <code class="language-plaintext highlighter-rouge">dfs.default</code> is also how you keep queries from reaching paths you did
+not intend to expose. Because the hidden workspace points at the root of the file
+system, an absolute path such as <code class="language-plaintext highlighter-rouge">dfs.`/etc/hosts`</code> resolves through it, and
+removing the <code class="language-plaintext highlighter-rouge">root</code> workspace does not change that: Drill adds the hidden
+workspace back whenever the configuration does not define one named <code class="language-plaintext highlighter-rouge">default</code>.
+Point <code class="language-plaintext highlighter-rouge">default</code> at a directory that holds only data you intend to expose, and set
+<code class="language-plaintext highlighter-rouge">"writable": false</code> unless queries need to create tables there. See
+<a href="/docs/restricting-filesystem-access/">Restricting Filesystem Access</a>.</p>
 
 <h2 id="no-workspaces-for-hive-and-hbase">No Workspaces for Hive and HBase</h2>
 
